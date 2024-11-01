@@ -64,10 +64,7 @@ md5sum RecoParticleFlow/PFProducer/data/mlpf/dev.onnx
 ## Running MLPF in CMSSW
 
 ### PF validation
-To test MLPF on higher statistics, it's not practical to redo full reconstruction before the particle flow step.
-We can follow a similar logic as the PF validation, where only the relevant PF sequences are rerun.
-
-We use the following datasets for this:
+We use the following datasets for rerunning reconstruction and PF:
 ```
 /RelValQCD_FlatPt_15_3000HS_14/CMSSW_14_1_0_pre3-PU_140X_mcRun3_2024_realistic_v8_STD_2024_PU-v2/GEN-SIM-DIGI-RAW
 /RelValTTbar_14TeV/CMSSW_14_1_0_pre3-PU_140X_mcRun3_2024_realistic_v8_STD_2024_PU-v2/GEN-SIM-DIGI-RAW
@@ -76,6 +73,8 @@ We use the following datasets for this:
 /RelValSingleGammaFlatPt8To150/CMSSW_14_1_0_pre3-PU_140X_mcRun3_2024_realistic_v8_STD_2024_PU-v2/GEN-SIM-DIGI-RAW
 /RelValSinglePiFlatPt0p7To10/CMSSW_14_1_0_pre3-PU_140X_mcRun3_2024_realistic_v8_STD_2024_PU-v2/GEN-SIM-DIGI-RAW
 ```
+Since we need to rerun reconstruction, the datasets need to be in the GEN-SIM-DIGI-RAW tier.
+Currently, only RelVal datasets are available at this tier. These datasets have been copied to disk at T2_EE_Estonia to ensure access.
 
 #### MINIAOD with PF and MLPF
 The PF validation workflows can be run using the scripts in
