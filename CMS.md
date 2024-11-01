@@ -23,10 +23,13 @@ graph TD;
     pfntuple-->|postprocessing2.py| postprocessing(MLPF inputs and targets: *.pkl.bz2);
     postprocessing -->|tfds build heptfds/cms_pf/ttbar.py| tfds(ML dataset splits 1-10: *.tfrecords)
   end
+    pfntuple -->|plots_cms.py| dataset_plots(Dataset plots: *.pkl)
+    postprocessing -->|plots_cms.py| dataset_plots
   subgraph ml [ML training & eval]
     tfds -->|mlpf/pipeline.py --train ...| checkpoints(checkpoint-epoch-loss.pth)
     checkpoints -->|mlpf/pipeline.py --load checkpoint.pth --test ... | predictions(Predictions: *.parquet)
-    checkpoints -->|mlpf/pipeline.py --load checkpoint.pth --export-onnx| onnx(ONNX model: *.onnx)
+    checkpoints -->|mlpf/pipeline.py --load checkpoint.pth --export-onnx | onnx(ONNX model: *.onnx)
+    predictions -->|mlpf/pipeline.py --load checkpoint.pth --make-plots | eval_plots(Validation plots: *.png)
   end
 ```
 
