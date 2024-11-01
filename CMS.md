@@ -1,16 +1,26 @@
+## Public results
+
+- ACAT 2022:
+  - CERN-CMS-DP-2022-061: http://cds.cern.ch/record/2842375
+- ACAT 2021:
+  - J. Phys. Conf. Ser. 2438 012100: http://dx.doi.org/10.1088/1742-6596/2438/1/012100
+  - CERN-CMS-DP-2021-030: https://cds.cern.ch/record/2792320
+
+
 ## Validation data
 
+The current model outputs can be found at
 ```
 gfal-copy -r root://xrootd.hep.kbfi.ee:1094//store/user/jpata/mlpf/results/cms/CMSSW_14_1_0_pre3 ./
 ```
-
-See below for the steps to reproduce these samples.
+See below for the steps to reproduce these samples on top of RelVal.
 
 The resulting plots can be found at:
 ```
 https://jpata.web.cern.ch/jpata/mlpf/cms/results/acat2022_20221004_model40M_revalidation20240523/
 https://jpata.web.cern.ch/jpata/mlpf/cms/results/acat2022_20221004_model40M_revalidation_CMSSW14_20240527/
 ```
+See below for the steps to produce these plots.
 
 ## Code setup
 
