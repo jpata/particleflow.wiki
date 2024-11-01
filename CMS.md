@@ -6,6 +6,19 @@
   - J. Phys. Conf. Ser. 2438 012100: http://dx.doi.org/10.1088/1742-6596/2438/1/012100
   - CERN-CMS-DP-2021-030: https://cds.cern.ch/record/2792320
 
+
+## Workflow
+
+```mermaid
+graph TD;
+  subgraph genjob [genjob_pu55to75,genjob_nopu.sh]
+    Samples(TTbar_14TeV_TuneCUETP8M1_cfi.py)-->|cmsDriver.py| gensim(standard GEN-SIM-RECO)
+    gensim -->|PFAnalysisNtuplizer.cc| pfntuple(PFElements, CaloParticles, SimClusters: flat *.root)
+  end
+    pfntuple-->|postprocessing2.py| postprocessing(MLPF inputs and targets: *.pkl.bz2);
+    postprocessing -->|tfds build heptfds/cms_pf/ttbar.py| tfds(ML dataset splits 1-10: *.tfrecords)
+```
+
 ## MLPF validation
 
 The current model outputs from CMSSW can be found at
