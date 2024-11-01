@@ -10,13 +10,24 @@
 ## Workflow
 
 ```mermaid
+---
+config:
+  markdownAutoWrap: false
+---
 graph TD;
   subgraph genjob [genjob_pu55to75,genjob_nopu.sh]
     Samples(TTbar_14TeV_TuneCUETP8M1_cfi.py)-->|cmsDriver.py| gensim(standard GEN-SIM-RECO)
     gensim -->|PFAnalysisNtuplizer.cc| pfntuple(PFElements, CaloParticles, SimClusters: flat *.root)
   end
+  subgraph dataprep [Dataset preprocessing]
     pfntuple-->|postprocessing2.py| postprocessing(MLPF inputs and targets: *.pkl.bz2);
     postprocessing -->|tfds build heptfds/cms_pf/ttbar.py| tfds(ML dataset splits 1-10: *.tfrecords)
+  end
+  subgraph ml [ML training & eval]
+    tfds -->|mlpf/pipeline.py --train ...| checkpoints(checkpoint-epoch-loss.pth)
+    checkpoints -->|mlpf/pipeline.py --test ... --load checkpoint.pth | predictions(Predictions: *.parquet)
+    checkpoints -->|mlpf/pipeline.py --export-onnx --load checkpoint.pth| onnx(ONNX model: *.onnx)
+  end
 ```
 
 ## MLPF validation
