@@ -28,7 +28,7 @@ graph TD;
   subgraph ml [ML training & eval]
     tfds -->|mlpf/pipeline.py --train ...| checkpoints(checkpoint-epoch-loss.pth)
     checkpoints -->|mlpf/pipeline.py --load checkpoint.pth --test ... | predictions(Predictions: *.parquet)
-    checkpoints -->|mlpf/pipeline.py --load checkpoint.pth --export-onnx | onnx(ONNX model: *.onnx)
+    checkpoints -->|cms-validate-onnx.ipynb| onnx(ONNX model: *.onnx)
     predictions -->|mlpf/pipeline.py --load checkpoint.pth --make-plots | eval_plots(Validation plots: *.png)
   end
 ```
