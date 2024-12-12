@@ -29,11 +29,11 @@ graph TD;
     tfds -->|mlpf/pipeline.py --train ...| checkpoints(checkpoint-epoch-loss.pth)
     checkpoints -->|mlpf/pipeline.py --load checkpoint.pth --test ... | predictions(Predictions: *.parquet)
     checkpoints -->|cms-validate-onnx.ipynb| onnx(ONNX model: *.onnx)
-    predictions -->|mlpf/pipeline.py --load checkpoint.pth --make-plots | eval_plots(CMSSW validation plots: *.pdf)
+    predictions -->|mlpf/pipeline.py --load checkpoint.pth --make-plots | eval_plots(Validation plots: *.pdf)
   end
   subgraph inference
     onnx -->|cmsDriver ... -s RECO ... --procModifiers mlpf| mlpfminiaod(MLPF MINIAOD)
-    mlpfminiaod -->|cmssw-validation.ipynb| cmsswplots(Validation plots: *.pdf)
+    mlpfminiaod -->|cmssw-validation.ipynb| cmsswplots(CMSSW validation plots: *.pdf)
   end
 ```
 
