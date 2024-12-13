@@ -23,8 +23,8 @@ graph TD;
     pfntuple-->|postprocessing2.py| postprocessing(MLPF inputs and targets: *.pkl.bz2);
     postprocessing -->|tfds build heptfds/cms_pf/ttbar.py| tfds(ML dataset splits 1-10: *.tfrecords)
   end
-    pfntuple -->|plots_cms.py| dataset_plots(Dataset plots: *.pkl)
-    postprocessing -->|plots_cms.py| dataset_plots
+    pfntuple -->|mlpf/data/cms/plot_cms.py| dataset_plots(Dataset plots: *.pkl)
+    postprocessing -->|mlpf/data/cms/plot_cms.py| dataset_plots
   subgraph ml [ML training & eval]
     tfds -->|mlpf/pipeline.py --train ...| checkpoints(checkpoint-epoch-loss.pth)
     checkpoints -->|mlpf/pipeline.py --load checkpoint.pth --test ... | predictions(Predictions: *.parquet)
