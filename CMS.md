@@ -1,11 +1,10 @@
-## Public results
+## Public results in CMS
 
 - ACAT 2022:
   - CERN-CMS-DP-2022-061: http://cds.cern.ch/record/2842375
 - ACAT 2021:
   - J. Phys. Conf. Ser. 2438 012100: http://dx.doi.org/10.1088/1742-6596/2438/1/012100
   - CERN-CMS-DP-2021-030: https://cds.cern.ch/record/2792320
-
 
 ## Workflow
 
@@ -32,8 +31,8 @@ graph TD;
     predictions -->|mlpf/pipeline.py --load checkpoint.pth --make-plots | eval_plots(Validation plots: *.pdf)
   end
   subgraph inference
-    onnx -->|cmsDriver ... -s RECO ... --procModifiers mlpf| mlpfminiaod(MLPF MINIAOD)
-    mlpfminiaod -->|cmssw-validation.ipynb| cmsswplots(CMSSW validation plots: *.pdf)
+    onnx -->|cmsDriver ... -s RECO ... --procModifiers mlpf| mlpfnanoaod(JME, BTV NANOAOD)
+    mlpfnanoaod -->|cmssw-validation.ipynb| cmsswplots(CMSSW validation plots: *.pdf)
   end
 ```
 
@@ -41,16 +40,9 @@ graph TD;
 
 The current model outputs from CMSSW can be found at
 ```
-gfal-copy -r root://xrootd.hep.kbfi.ee:1094//store/user/jpata/mlpf/results/cms/CMSSW_14_1_0_pre3 ./
+https://jpata.web.cern.ch/jpata/mlpf/cms/results/CMSSW_14_1_0_74d149_btvnano/
 ```
 See below for the steps to reproduce this using CMSSW.
-
-The resulting DQM plots can be found at:
-```
-https://jpata.web.cern.ch/jpata/mlpf/cms/results/acat2022_20221004_model40M_revalidation20240523/
-https://jpata.web.cern.ch/jpata/mlpf/cms/results/acat2022_20221004_model40M_revalidation_CMSSW14_20240527/
-```
-See below for the steps to produce these plots.
 
 ## Code setup in CMSSW
 
@@ -64,8 +56,8 @@ voms-proxy-info
 cmssw-el8
 
 export SCRAM_ARCH=el8_amd64_gcc12
-cmsrel CMSSW_14_1_0_pre3
-cd CMSSW_14_1_0_pre3/src
+cmsrel CMSSW_14_1_0
+cd CMSSW_14_1_0/src
 cmsenv
 git cms-init
 
@@ -78,23 +70,23 @@ echo "/Validation/RecoParticleFlow/" >> .git/info/sparse-checkout
 #checkout the CMSSW code
 git remote add jpata https://github.com/jpata/cmssw.git
 git fetch -a jpata
-git checkout pfanalysis_caloparticle_CMSSW_14_1_0_pre3_acat2022
+git checkout pfanalysis_caloparticle_CMSSW_14_1_0
 
 #compile
 scram b -j4
 
 #download the latest MLPF model
 mkdir -p RecoParticleFlow/PFProducer/data/mlpf/
-wget https://huggingface.co/jpata/particleflow/resolve/main/cms/2022_10_04_gnnlsh_model40M_acat2022/dev.onnx?download=true -O RecoParticleFlow/PFProducer/data/mlpf/dev.onnx
+wget https://huggingface.co/jpata/particleflow/resolve/main/cms/v2.2.0/pyg-cms_20241212_101648_120237/checkpoints/checkpoint-05-3.498507.onnx -O RecoParticleFlow/PFProducer/data/mlpf/mlpf_5M_attn2x3x256_bm5_relu_checkpoint5_1xa100_fp32_fused.onnx
 
-# must be b786aa6de49b51f703c87533a66326d6
-md5sum RecoParticleFlow/PFProducer/data/mlpf/dev.onnx
+# must be ca48bef6d212ecdf54e7f7c248f07fb9
+md5sum RecoParticleFlow/PFProducer/data/mlpf/mlpf_5M_attn2x3x256_bm5_relu_checkpoint5_1xa100_fp32_fused.onnx
 ```
 
 ## Running MLPF in CMSSW
 
 ### PF validation
-We use the following datasets for rerunning reconstruction and PF:
+We use the following datasets for rerunning reconstruction and PF (to be updated):
 ```
 /RelValQCD_FlatPt_15_3000HS_14/CMSSW_14_1_0_pre3-PU_140X_mcRun3_2024_realistic_v8_STD_2024_PU-v2/GEN-SIM-DIGI-RAW
 /RelValTTbar_14TeV/CMSSW_14_1_0_pre3-PU_140X_mcRun3_2024_realistic_v8_STD_2024_PU-v2/GEN-SIM-DIGI-RAW
@@ -135,7 +127,7 @@ rsync -r --progress lxplus.cern.ch:/eos/user/j/jpata/mlpf/tensorflow_datasets/cm
 
 Download the pytorch distribution:
 ```
-wget https://jpata.web.cern.ch/jpata/pytorch.simg
+wget https://jpata.web.cern.ch/jpata/pytorch.simg:2024-12-03
 ```
 
 On a machine with a single GPU, the following is a quick test of the training workflow
@@ -145,6 +137,6 @@ singularity exec --env CUDA_VISIBLE_DEVICES=0 -B /scratch/persistent --nv \
     --env KERAS_BACKEND=torch \
     pytorch.simg python3.10 mlpf/pipeline.py --dataset cms --gpus 1 \
     --data-dir ./tensorflow_datasets --config parameters/pytorch/pyg-cms.yaml \
-    --train --test --make-plots --conv-type attention --num-epochs 10 --gpu-batch-multiplier 1 \
+    --train --test --make-plots --num-epochs 10 --gpu-batch-multiplier 1 \
     --num-workers 4 --prefetch-factor 100 --checkpoint-freq 1 --ntrain 1000 --ntest 1000 --nvalid 1000
 ```
