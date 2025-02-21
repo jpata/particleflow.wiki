@@ -56,21 +56,24 @@ voms-proxy-info
 cmssw-el8
 
 export SCRAM_ARCH=el8_amd64_gcc12
-cmsrel CMSSW_14_1_0
-cd CMSSW_14_1_0/src
+cmsrel CMSSW_14_2_2
+cd CMSSW_14_2_2/src
 cmsenv
 git cms-init
 
 #set the directories we want to check out
+echo "/Configuration/Eras/" >> .git/info/sparse-checkout
 echo "/Configuration/Generator/" >> .git/info/sparse-checkout
-echo "/IOMC/ParticleGuns/" >>  .git/info/sparse-checkout
+echo "/Configuration/StandardSequences/" >> .git/info/sparse-checkout
+echo "/IOMC/ParticleGuns/" >> .git/info/sparse-checkout
 echo "/RecoParticleFlow/PFProducer/" >> .git/info/sparse-checkout
+echo "/SimGeneral/MixingModule/" >> .git/info/sparse-checkout
 echo "/Validation/RecoParticleFlow/" >> .git/info/sparse-checkout
 
 #checkout the CMSSW code
 git remote add jpata https://github.com/jpata/cmssw.git
 git fetch -a jpata
-git checkout pfanalysis_caloparticle_CMSSW_14_1_0
+git checkout pfanalysis_caloparticle_CMSSW_14_2_2
 
 #compile
 scram b -j4
