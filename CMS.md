@@ -86,6 +86,32 @@ wget https://huggingface.co/jpata/particleflow/resolve/main/cms/v2.2.0/pyg-cms_2
 md5sum RecoParticleFlow/PFProducer/data/mlpf/mlpf_5M_attn2x3x256_bm5_relu_checkpoint5_1xa100_fp32_fused.onnx
 ```
 
+#### Testing ONNX GPU inference in CMSSW
+To test the model inference on a GPU in CMSSW using the native ONNX runtime, change the following lines:
+```diff
+diff --git a/RecoParticleFlow/PFProducer/plugins/MLPFProducer.cc b/RecoParticleFlow/PFProducer/plugins/MLPFProducer.cc
+index 1763dab..b4de3e0 100644
+--- a/RecoParticleFlow/PFProducer/plugins/MLPFProducer.cc
++++ b/RecoParticleFlow/PFProducer/plugins/MLPFProducer.cc
+@@ -12,7 +12,7 @@
+ using namespace cms::Ort;
+ 
+ //use this to switch on detailed print statements in MLPF
+-//#define MLPF_DEBUG
++#define MLPF_DEBUG
+ 
+ class MLPFProducer : public edm::stream::EDProducer<edm::GlobalCache<ONNXRuntime>> {
+ public:
+@@ -213,7 +213,7 @@ void MLPFProducer::fillDescriptions(edm::ConfigurationDescriptions& descriptions
+   desc.add<edm::FileInPath>("model_path",
+                             edm::FileInPath("RecoParticleFlow/PFProducer/data/mlpf/"
+                                             "mlpf_5M_attn2x3x256_bm5_relu_checkpoint5_1xa100_fp32_fused.onnx"));
+-  desc.add<bool>("use_cuda", false);
++  desc.add<bool>("use_cuda", true);
+   descriptions.addWithDefaultLabel(desc);
+ }
+```
+
 ## Running MLPF in CMSSW
 
 ### PF validation
