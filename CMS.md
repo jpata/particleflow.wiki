@@ -56,8 +56,8 @@ voms-proxy-info
 cmssw-el8
 
 export SCRAM_ARCH=el8_amd64_gcc12
-cmsrel CMSSW_14_2_2
-cd CMSSW_14_2_2/src
+cmsrel CMSSW_15_0_1
+cd CMSSW_15_0_1/src
 cmsenv
 git cms-init
 
@@ -73,7 +73,7 @@ echo "/Validation/RecoParticleFlow/" >> .git/info/sparse-checkout
 #checkout the CMSSW code
 git remote add jpata https://github.com/jpata/cmssw.git
 git fetch -a jpata
-git checkout pfanalysis_caloparticle_CMSSW_14_2_2
+git checkout pfanalysis_caloparticle_CMSSW_15_0_1_debug
 
 #compile
 scram b -j4
