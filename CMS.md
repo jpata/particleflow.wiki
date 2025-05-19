@@ -84,11 +84,15 @@ c08dc59eef90dd6eac32acf43daaabdc  RecoParticleFlow/PFProducer/data/mlpf/mlpf_5M_
 ### PF validation
 We use the following datasets for rerunning reconstruction and PF (to be updated):
 ```
-/RelValQCD_FlatPt_15_3000HS_14/CMSSW_14_1_0_pre3-PU_140X_mcRun3_2024_realistic_v8_STD_2024_PU-v2/GEN-SIM-DIGI-RAW
-/RelValTTbar_14TeV/CMSSW_14_1_0_pre3-PU_140X_mcRun3_2024_realistic_v8_STD_2024_PU-v2/GEN-SIM-DIGI-RAW
+QCD_PU: /RelValQCD_FlatPt_15_3000HS_14/CMSSW_14_1_0-140X_mcRun3_2024_realistic_v21_STD_ReHLT_2024_PU-v1/GEN-SIM-DIGI-RAW
+QCD_noPU: /RelValQCD_FlatPt_15_3000HS_14/CMSSW_14_1_0-140X_mcRun3_2024_realistic_v21_STD_Recycled_2024_noPU-v2/GEN-SIM-DIGI-RAW
+TTbar_PU: /RelValTTbar_14TeV/CMSSW_14_1_0-140X_mcRun3_2024_realistic_v21_STD_ReHLT_2024_PU-v1/GEN-SIM-DIGI-RAW
+TTbar_noPU: /RelValTTbar_14TeV/CMSSW_14_1_0-140X_mcRun3_2024_realistic_v21_STD_Recycled_2024_noPU-v2/GEN-SIM-DIGI-RAW
+JetMET0: /JetMET0/Run2024B-v1/RAW, /JetMET0/Run2024C-v1/RAW
 ```
-Since we need to rerun reconstruction, the datasets need to be in the GEN-SIM-DIGI-RAW tier.
-Currently, only RelVal datasets are available at this tier. These datasets have been copied to disk at T2_EE_Estonia to ensure access.
+Since we need to rerun reconstruction, the datasets need to be in the GEN-SIM-DIGI-RAW (or RAW for data) tier.
+Currently, only RelVal datasets are available at this tier.
+These datasets have been copied to disk at T2_EE_Estonia to ensure access.
 
 #### MINIAOD with PF and MLPF
 The PF validation workflows can be run using the scripts in
@@ -96,7 +100,7 @@ The PF validation workflows can be run using the scripts in
 cd particleflow
 
 #the number 1 signifies the row index (filename) in the input file to process
-#mlpfpu corresponds to MLPF with built-in PU subtraction
+#mlpfpu corresponds to MLPF with built-in PU subtraction, pf corresponds to standard PF
 ./scripts/cmssw/validation_job.sh False mlpfpu scripts/cmssw/qcd_pu.txt QCD_PU 1
 ./scripts/cmssw/validation_job.sh False pf scripts/cmssw/qcd_pu.txt QCD_PU 1
 ```
