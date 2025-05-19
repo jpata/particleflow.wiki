@@ -40,7 +40,7 @@ graph TD;
 
 The current model outputs from CMSSW can be found at
 ```
-https://jpata.web.cern.ch/jpata/mlpf/cms/results/CMSSW_14_1_0_74d149_btvnano/
+https://jpata.web.cern.ch/jpata/mlpf/cms/results/CMSSW_15_0_5_mlpf_v2.4.1/
 ```
 See below for the steps to reproduce this using CMSSW.
 
@@ -56,60 +56,26 @@ voms-proxy-info
 cmssw-el8
 
 export SCRAM_ARCH=el8_amd64_gcc12
-cmsrel CMSSW_15_0_1
-cd CMSSW_15_0_1/src
+cmsrel CMSSW_15_0_5
+cd CMSSW_15_0_5/src
 cmsenv
 git cms-init
-
-#set the directories we want to check out
-echo "/Configuration/Eras/" >> .git/info/sparse-checkout
-echo "/Configuration/Generator/" >> .git/info/sparse-checkout
-echo "/Configuration/StandardSequences/" >> .git/info/sparse-checkout
-echo "/IOMC/ParticleGuns/" >> .git/info/sparse-checkout
-echo "/RecoParticleFlow/PFProducer/" >> .git/info/sparse-checkout
-echo "/SimGeneral/MixingModule/" >> .git/info/sparse-checkout
-echo "/Validation/RecoParticleFlow/" >> .git/info/sparse-checkout
-
-#checkout the CMSSW code
-git remote add jpata https://github.com/jpata/cmssw.git
-git fetch -a jpata
-git checkout pfanalysis_caloparticle_CMSSW_15_0_1_debug
+cd src
+git checkout CMSSW_15_0_5
+git checkout -b my_dev_branch
+git cms-merge-topic jpata:pfanalysis_caloparticle_CMSSW_15_0_5_debug_withpu
 
 #compile
 scram b -j4
 
 #download the latest MLPF model
 mkdir -p RecoParticleFlow/PFProducer/data/mlpf/
-wget https://huggingface.co/jpata/particleflow/resolve/main/cms/v2.2.0/pyg-cms_20241212_101648_120237/checkpoints/checkpoint-05-3.498507.onnx -O RecoParticleFlow/PFProducer/data/mlpf/mlpf_5M_attn2x3x256_bm5_relu_checkpoint5_1xa100_fp32_fused.onnx
+wget https://huggingface.co/jpata/particleflow/resolve/main/cms/v2.4.1/pyg-cms_20250510_121014_108409/checkpoints/mlpf_5M_attn2x3x256_bm5_relu_checkpoint20_pudisc_1xa100_fp32_fused_20250510.onnx -O RecoParticleFlow/PFProducer/data/mlpf/mlpf_5M_attn2x3x256_bm5_relu_checkpoint20_pudisc_1xa100_fp32_fused_20250510.onnx
 
-# must be ca48bef6d212ecdf54e7f7c248f07fb9
-md5sum RecoParticleFlow/PFProducer/data/mlpf/mlpf_5M_attn2x3x256_bm5_relu_checkpoint5_1xa100_fp32_fused.onnx
-```
+# must be c08dc59eef90dd6eac32acf43daaabdc
+md5sum RecoParticleFlow/PFProducer/data/mlpf/mlpf_5M_attn2x3x256_bm5_relu_checkpoint20_pudisc_1xa100_fp32_fused_20250510.onnx 
+c08dc59eef90dd6eac32acf43daaabdc  RecoParticleFlow/PFProducer/data/mlpf/mlpf_5M_attn2x3x256_bm5_relu_checkpoint20_pudisc_1xa100_fp32_fused_20250510.onnx
 
-#### Testing ONNX GPU inference in CMSSW
-To test the model inference on a GPU in CMSSW using the native ONNX runtime, change the following lines:
-```diff
-diff --git a/RecoParticleFlow/PFProducer/plugins/MLPFProducer.cc b/RecoParticleFlow/PFProducer/plugins/MLPFProducer.cc
-index 1763dab..b4de3e0 100644
---- a/RecoParticleFlow/PFProducer/plugins/MLPFProducer.cc
-+++ b/RecoParticleFlow/PFProducer/plugins/MLPFProducer.cc
-@@ -12,7 +12,7 @@
- using namespace cms::Ort;
- 
- //use this to switch on detailed print statements in MLPF
--//#define MLPF_DEBUG
-+#define MLPF_DEBUG
- 
- class MLPFProducer : public edm::stream::EDProducer<edm::GlobalCache<ONNXRuntime>> {
- public:
-@@ -213,7 +213,7 @@ void MLPFProducer::fillDescriptions(edm::ConfigurationDescriptions& descriptions
-   desc.add<edm::FileInPath>("model_path",
-                             edm::FileInPath("RecoParticleFlow/PFProducer/data/mlpf/"
-                                             "mlpf_5M_attn2x3x256_bm5_relu_checkpoint5_1xa100_fp32_fused.onnx"));
--  desc.add<bool>("use_cuda", false);
-+  desc.add<bool>("use_cuda", true);
-   descriptions.addWithDefaultLabel(desc);
- }
 ```
 
 ## Running MLPF in CMSSW
@@ -119,10 +85,6 @@ We use the following datasets for rerunning reconstruction and PF (to be updated
 ```
 /RelValQCD_FlatPt_15_3000HS_14/CMSSW_14_1_0_pre3-PU_140X_mcRun3_2024_realistic_v8_STD_2024_PU-v2/GEN-SIM-DIGI-RAW
 /RelValTTbar_14TeV/CMSSW_14_1_0_pre3-PU_140X_mcRun3_2024_realistic_v8_STD_2024_PU-v2/GEN-SIM-DIGI-RAW
-/RelValQQToHToTauTau_14TeV/CMSSW_14_1_0_pre3-PU_140X_mcRun3_2024_realistic_v8_STD_2024_PU-v2/GEN-SIM-DIGI-RAW
-/RelValSingleEFlatPt2To100/CMSSW_14_1_0_pre3-PU_140X_mcRun3_2024_realistic_v8_STD_2024_PU-v2/GEN-SIM-DIGI-RAW
-/RelValSingleGammaFlatPt8To150/CMSSW_14_1_0_pre3-PU_140X_mcRun3_2024_realistic_v8_STD_2024_PU-v2/GEN-SIM-DIGI-RAW
-/RelValSinglePiFlatPt0p7To10/CMSSW_14_1_0_pre3-PU_140X_mcRun3_2024_realistic_v8_STD_2024_PU-v2/GEN-SIM-DIGI-RAW
 ```
 Since we need to rerun reconstruction, the datasets need to be in the GEN-SIM-DIGI-RAW tier.
 Currently, only RelVal datasets are available at this tier. These datasets have been copied to disk at T2_EE_Estonia to ensure access.
@@ -133,11 +95,12 @@ The PF validation workflows can be run using the scripts in
 cd particleflow
 
 #the number 1 signifies the row index (filename) in the input file to process
-./scripts/cmssw/validation_job.sh mlpf scripts/cmssw/qcd_pu.txt QCD_PU 1
-./scripts/cmssw/validation_job.sh pf scripts/cmssw/qcd_pu.txt QCD_PU 1
+#mlpfpu corresponds to MLPF with built-in PU subtraction
+./scripts/cmssw/validation_job.sh False mlpfpu scripts/cmssw/qcd_pu.txt QCD_PU 1
+./scripts/cmssw/validation_job.sh False pf scripts/cmssw/qcd_pu.txt QCD_PU 1
 ```
 
-The MINIAOD output will be in `$CMSSW_BASE/out/QCD_PU_mlpf` and `$CMSSW_BASE/out/QCD_PU_pf`.
+The MINIAOD output will be in `$CMSSW_BASE/out/QCD_PU_mlpfpu` and `$CMSSW_BASE/out/QCD_PU_pf`.
 
 ## Generating MLPF training samples
 
