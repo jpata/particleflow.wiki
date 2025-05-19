@@ -31,8 +31,9 @@ graph TD;
     predictions -->|mlpf/pipeline.py --load checkpoint.pth --make-plots | eval_plots(Validation plots: *.pdf)
   end
   subgraph inference
-    onnx -->|cmsDriver ... -s RECO ... --procModifiers mlpf| mlpfnanoaod(JME, BTV NANOAOD)
+    onnx -->|cmsDriver ... -s RECO ... --procModifiers mlpf| mlpfnanoaod(BTV NANOAOD)
     mlpfnanoaod -->|cmssw-validation.ipynb| cmsswplots(CMSSW validation plots: *.pdf)
+    mlpfnanoaod -->|cmssw-validation-data.ipynb| cmsswplots(CMSSW validation plots: *.pdf)
   end
 ```
 
