@@ -39,11 +39,10 @@ graph TD;
 
 ## MLPF validation
 
-The current model outputs from CMSSW can be found at
+The PF and MLPF NANO from CMSSW can be found at
 ```
-https://jpata.web.cern.ch/jpata/mlpf/cms/results/CMSSW_15_0_5_mlpf_v2.4.1/
+https://jpata.web.cern.ch/jpata/mlpf/cms/results/CMSSW_15_0_5_mlpf_v2.5.0_p01_603dc5/
 ```
-See below for the steps to reproduce this using CMSSW.
 
 ## Code setup in CMSSW
 
@@ -64,18 +63,17 @@ git cms-init
 cd src
 git checkout CMSSW_15_0_5
 git checkout -b my_dev_branch
-git cms-merge-topic jpata:pfanalysis_caloparticle_CMSSW_15_0_5_debug_withpu
+git cms-merge-topic jpata:jp_mlpf_CMSSW_15_0_5_mlpf_v2.5.0_p01_603dc5_ANv6_Paperv2_preappfreeze
 
 #compile
 scram b -j4
 
 #download the latest MLPF model
-mkdir -p RecoParticleFlow/PFProducer/data/mlpf/
-wget https://huggingface.co/jpata/particleflow/resolve/main/cms/v2.4.1/pyg-cms_20250510_121014_108409/checkpoints/mlpf_5M_attn2x3x256_bm5_relu_checkpoint20_pudisc_1xa100_fp32_fused_20250510.onnx -O RecoParticleFlow/PFProducer/data/mlpf/mlpf_5M_attn2x3x256_bm5_relu_checkpoint20_pudisc_1xa100_fp32_fused_20250510.onnx
+mkdir -p https://huggingface.co/jpata/particleflow/resolve/main/cms/v2.5.0/pyg-cms_20250517_232752_544969/checkpoints/mlpf_5M_attn2x3x256_bm5_relu_checkpoint8_pudisc_1xa100_fp32_fused.onnx -O RecoParticleFlow/PFProducer/data/mlpf/mlpf_5M_attn2x3x256_bm5_relu_checkpoint8_pudisc_1xa100_fp32_fused_20250527.onnx
 
 # must be c08dc59eef90dd6eac32acf43daaabdc
 md5sum RecoParticleFlow/PFProducer/data/mlpf/mlpf_5M_attn2x3x256_bm5_relu_checkpoint20_pudisc_1xa100_fp32_fused_20250510.onnx 
-c08dc59eef90dd6eac32acf43daaabdc  RecoParticleFlow/PFProducer/data/mlpf/mlpf_5M_attn2x3x256_bm5_relu_checkpoint20_pudisc_1xa100_fp32_fused_20250510.onnx
+b3a42fdf86f021a640b22666986596a7  RecoParticleFlow/PFProducer/data/mlpf/mlpf_5M_attn2x3x256_bm5_relu_checkpoint8_pudisc_1xa100_fp32_fused_20250527.onnx
 
 ```
 
