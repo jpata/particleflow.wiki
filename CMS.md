@@ -1,47 +1,18 @@
 ## Public results in CMS
 
+- EPS 2025:
+  - CERN-CMS-DP-2025-033: https://cds.cern.ch/record/2937578
 - ACAT 2022:
   - CERN-CMS-DP-2022-061: http://cds.cern.ch/record/2842375
 - ACAT 2021:
   - J. Phys. Conf. Ser. 2438 012100: http://dx.doi.org/10.1088/1742-6596/2438/1/012100
   - CERN-CMS-DP-2021-030: https://cds.cern.ch/record/2792320
 
-## Workflow
-
-```mermaid
----
-config:
-  markdownAutoWrap: false
----
-graph TD;
-  subgraph genjob [genjob_pu55to75,genjob_nopu.sh]
-    Samples(TTbar_14TeV_TuneCUETP8M1_cfi.py)-->|cmsDriver.py| gensim(standard GEN-SIM-RECO)
-    gensim -->|PFAnalysisNtuplizer.cc| pfntuple(PFElements, CaloParticles, SimClusters: flat *.root)
-  end
-  subgraph dataprep [Dataset preprocessing]
-    pfntuple-->|postprocessing2.py| postprocessing(MLPF inputs and targets: *.pkl.bz2);
-    postprocessing -->|tfds build heptfds/cms_pf/ttbar.py| tfds(ML dataset splits 1-10: *.tfrecords)
-  end
-    pfntuple -->|mlpf/data/cms/plot_cms.py| dataset_plots(Dataset plots: *.pkl)
-    postprocessing -->|mlpf/data/cms/plot_cms.py| dataset_plots
-  subgraph ml [ML training & eval]
-    tfds -->|mlpf/pipeline.py --train ...| checkpoints(checkpoint-epoch-loss.pth)
-    checkpoints -->|mlpf/pipeline.py --load checkpoint.pth --test ... | predictions(Predictions: *.parquet)
-    checkpoints -->|cms-validate-onnx.ipynb| onnx(ONNX model: *.onnx)
-    predictions -->|mlpf/pipeline.py --load checkpoint.pth --make-plots | eval_plots(Validation plots: *.pdf)
-  end
-  subgraph inference
-    onnx -->|cmsDriver ... -s RECO ... --procModifiers mlpf| mlpfnanoaod(BTV NANOAOD)
-    mlpfnanoaod -->|cmssw-validation.ipynb| cmsswplots(CMSSW validation plots: *.pdf)
-    mlpfnanoaod -->|cmssw-validation-data.ipynb| cmsswplots(CMSSW validation plots: *.pdf)
-  end
-```
-
 ## MLPF validation
 
 The PF and MLPF NANO from CMSSW can be found at
 ```
-https://jpata.web.cern.ch/jpata/mlpf/cms/results/CMSSW_15_0_5_mlpf_v2.5.0_p01_603dc5/
+gfal-ls root://xrootd.hep.kbfi.ee:1094//store/user/jpata/mlpf/results/CMSSW_15_0_5_mlpf_v2.5.0_p01_f8ae2f
 ```
 
 ## Code setup in CMSSW
@@ -134,4 +105,35 @@ singularity exec --env CUDA_VISIBLE_DEVICES=0 -B /scratch/persistent --nv \
     --data-dir ./tensorflow_datasets --config parameters/pytorch/pyg-cms.yaml \
     --train --test --make-plots --num-epochs 10 --gpu-batch-multiplier 1 \
     --num-workers 4 --prefetch-factor 100 --checkpoint-freq 1 --ntrain 1000 --ntest 1000 --nvalid 1000
+```
+
+## Workflow
+
+```mermaid
+---
+config:
+  markdownAutoWrap: false
+---
+graph TD;
+  subgraph genjob [genjob_pu55to75,genjob_nopu.sh]
+    Samples(TTbar_14TeV_TuneCUETP8M1_cfi.py)-->|cmsDriver.py| gensim(standard GEN-SIM-RECO)
+    gensim -->|PFAnalysisNtuplizer.cc| pfntuple(PFElements, CaloParticles, SimClusters: flat *.root)
+  end
+  subgraph dataprep [Dataset preprocessing]
+    pfntuple-->|postprocessing2.py| postprocessing(MLPF inputs and targets: *.pkl.bz2);
+    postprocessing -->|tfds build heptfds/cms_pf/ttbar.py| tfds(ML dataset splits 1-10: *.tfrecords)
+  end
+    pfntuple -->|mlpf/data/cms/plot_cms.py| dataset_plots(Dataset plots: *.pkl)
+    postprocessing -->|mlpf/data/cms/plot_cms.py| dataset_plots
+  subgraph ml [ML training & eval]
+    tfds -->|mlpf/pipeline.py --train ...| checkpoints(checkpoint-epoch-loss.pth)
+    checkpoints -->|mlpf/pipeline.py --load checkpoint.pth --test ... | predictions(Predictions: *.parquet)
+    checkpoints -->|cms-validate-onnx.ipynb| onnx(ONNX model: *.onnx)
+    predictions -->|mlpf/pipeline.py --load checkpoint.pth --make-plots | eval_plots(Validation plots: *.pdf)
+  end
+  subgraph inference
+    onnx -->|cmsDriver ... -s RECO ... --procModifiers mlpf| mlpfnanoaod(BTV NANOAOD)
+    mlpfnanoaod -->|cmssw-validation.ipynb| cmsswplots(CMSSW validation plots: *.pdf)
+    mlpfnanoaod -->|cmssw-validation-data.ipynb| cmsswplots(CMSSW validation plots: *.pdf)
+  end
 ```
