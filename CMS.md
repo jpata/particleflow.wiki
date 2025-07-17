@@ -63,7 +63,7 @@ git cms-init
 cd src
 git checkout CMSSW_15_0_5
 git checkout -b my_dev_branch
-git cms-merge-topic jpata:jp_mlpf_CMSSW_15_0_5_mlpf_v2.5.0_p01_603dc5_ANv6_Paperv2_preappfreeze
+git cms-merge-topic jpata:pfanalysis_caloparticle_CMSSW_15_0_5_debug_withpu_pft_25_001_approval_v1
 
 #compile
 scram b -j4
