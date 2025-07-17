@@ -235,13 +235,13 @@ These are event-level 2D arrays containing kinematic information.
 #### Dataset physics configurations
 
 - no pileup: `CMSSW_15_0_5`, `auto:phase1_2023_realistic`, `Realistic25ns13p6TeVEarly2023Collision`
-  - `TTbar_14TeV_TuneCUETP8M1_cfi` -> `cms_pf_ttbar_nopu`
-  - `ZTT_All_hadronic_14TeV_TuneCUETP8M1_cfi` -> `cms_pf_ztt_nopu`
-  - `QCDForPF_14TeV_TuneCUETP8M1_cfi` -> `cms_pf_ttbar_nopu`
-- with pileup: `CMSSW_15_0_5`, `auto:phase1_2023_realistic`, `Realistic25ns13p6TeVEarly2023Collision`, `Run3_Flat55To75_PoissonOOTPU`, `RelValMinBias_14TeV/CMSSW_14_1_0_pre7-140X_mcRun3_2024_realistic_v21_STD_MinBias_2026D110_GenSim-v1/GEN-SIM`
-  - `TTbar_14TeV_TuneCUETP8M1_cfi` -> `cms_pf_ttbar`
-  - `ZTT_All_hadronic_14TeV_TuneCUETP8M1_cfi` -> `cms_pf_ztt`
-  - `QCDForPF_14TeV_TuneCUETP8M1_cfi` -> `cms_pf_qcd`
+  - `TTbar_14TeV_TuneCUETP8M1_cfi` → `cms_pf_ttbar_nopu`
+  - `ZTT_All_hadronic_14TeV_TuneCUETP8M1_cfi` → `cms_pf_ztt_nopu`
+  - `QCDForPF_14TeV_TuneCUETP8M1_cfi` → `cms_pf_ttbar_nopu`
+- with pileup: `CMSSW_15_0_5`, `auto:phase1_2023_realistic`, `Realistic25ns13p6TeVEarly2023Collision`, `Run3_Flat55To75_PoissonOOTPU`, `/RelValMinBias_14TeV/CMSSW_14_1_0_pre7-140X_mcRun3_2024_realistic_v21_STD_MinBias_2026D110_GenSim-v1/GEN-SIM`
+  - `TTbar_14TeV_TuneCUETP8M1_cfi` → `cms_pf_ttbar`
+  - `ZTT_All_hadronic_14TeV_TuneCUETP8M1_cfi` → `cms_pf_ztt`
+  - `QCDForPF_14TeV_TuneCUETP8M1_cfi` → `cms_pf_qcd`
 
 ## pytorch training
 
