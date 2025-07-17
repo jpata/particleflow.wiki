@@ -40,7 +40,8 @@ git cms-merge-topic jpata:pfanalysis_caloparticle_CMSSW_15_0_5_debug_withpu_pft_
 scram b -j4
 
 #download the latest MLPF model
-mkdir -p https://huggingface.co/jpata/particleflow/resolve/main/cms/v2.5.0/pyg-cms_20250517_232752_544969/checkpoints/mlpf_5M_attn2x3x256_bm5_relu_checkpoint8_pudisc_1xa100_fp32_fused.onnx -O RecoParticleFlow/PFProducer/data/mlpf/mlpf_5M_attn2x3x256_bm5_relu_checkpoint8_pudisc_1xa100_fp32_fused_20250527.onnx
+mkdir -p RecoParticleFlow/PFProducer/data/mlpf
+wget https://huggingface.co/jpata/particleflow/resolve/main/cms/v2.5.0/pyg-cms_20250517_232752_544969/checkpoints/mlpf_5M_attn2x3x256_bm5_relu_checkpoint8_pudisc_1xa100_fp32_fused.onnx -O RecoParticleFlow/PFProducer/data/mlpf/mlpf_5M_attn2x3x256_bm5_relu_checkpoint8_pudisc_1xa100_fp32_fused_20250527.onnx
 
 # must be c08dc59eef90dd6eac32acf43daaabdc
 md5sum RecoParticleFlow/PFProducer/data/mlpf/mlpf_5M_attn2x3x256_bm5_relu_checkpoint20_pudisc_1xa100_fp32_fused_20250510.onnx 
