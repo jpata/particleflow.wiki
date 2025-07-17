@@ -77,14 +77,6 @@ cd particleflow
 
 The MINIAOD output will be in `$CMSSW_BASE/out/QCD_PU_mlpfpu` and `$CMSSW_BASE/out/QCD_PU_pf`.
 
-## Generating MLPF training samples
-
-If you want to regenerate ML training samples from scratch with CMSSW, check the scripts
-```
-mlpf/data_cms/genjob_nopu.sh
-mlpf/data_cms/genjob_pu55to75.sh
-```
-
 ## Training
 
 ### Datasets
@@ -243,6 +235,14 @@ These are event-level 2D arrays containing kinematic information, used for quick
   - `TTbar_14TeV_TuneCUETP8M1_cfi` → `cms_pf_ttbar`
   - `ZTT_All_hadronic_14TeV_TuneCUETP8M1_cfi` → `cms_pf_ztt`
   - `QCDForPF_14TeV_TuneCUETP8M1_cfi` → `cms_pf_qcd`
+
+## Generating MLPF training samples
+
+If you want to regenerate ML training samples from scratch with CMSSW, check the scripts
+```
+mlpf/data_cms/genjob_nopu.sh
+mlpf/data_cms/genjob_pu55to75.sh
+```
 
 ## pytorch training
 
