@@ -226,7 +226,7 @@ This is a 2D array with the same shape as `ytarget`, representing the "baseline"
 
 ---
 ##### Jet and MET Collections
-These are event-level 2D arrays containing kinematic information.
+These are event-level 2D arrays containing kinematic information, used for quickly cross-checking the reconstruction in the ML training scripts.
 
 * **`genjets`**: Jets clustered using the anti-kT algorithm (R=0.4) from stable **Pythia generator particles** (excluding neutrinos). Each row is a jet with (`pt`, `eta`, `phi`, `energy`).
 * **`targetjets`**: Jets clustered from the `ytarget` truth particles, using the same algorithm. Each row is a jet with (`pt`, `eta`, `phi`, `energy`).
