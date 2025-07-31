@@ -34,7 +34,22 @@ git cms-init
 cd src
 git checkout CMSSW_15_0_5
 git checkout -b my_dev_branch
-git cms-merge-topic jpata:pfanalysis_caloparticle_CMSSW_15_0_5_debug_withpu_pft_25_001_approval_v1
+git cms-merge-topic jpata:#ensure proxy is set
+voms-proxy-init -voms cms -valid 192:00
+voms-proxy-info
+
+#Initialize EL8
+cmssw-el8
+
+export SCRAM_ARCH=el8_amd64_gcc12
+cmsrel CMSSW_15_0_5
+cd CMSSW_15_0_5/src
+cmsenv
+git cms-init
+cd src
+git checkout CMSSW_15_0_5
+git checkout -b my_dev_branch
+git cms-merge-topic jpata:2372e2eca3fea355e15a9ff6b79f9f3111a90b21
 
 #compile
 scram b -j4
@@ -42,7 +57,6 @@ scram b -j4
 #download the latest MLPF model
 mkdir -p RecoParticleFlow/PFProducer/data/mlpf
 wget https://huggingface.co/jpata/particleflow/resolve/main/cms/v2.6.0pre1/pyg-cms_20250722_101813_274478/checkpoints/test_fp32_fused.onnx -O RecoParticleFlow/PFProducer/data/mlpf/mlpf_5M_attn2x3x256_bm12_relu_checkpoint10_8xmi250_fp32_fused_20250722.onnx
-
 ```
 
 ## Running MLPF in CMSSW
