@@ -8,16 +8,23 @@
   - J. Phys. Conf. Ser. 2438 012100: http://dx.doi.org/10.1088/1742-6596/2438/1/012100
   - CERN-CMS-DP-2021-030: https://cds.cern.ch/record/2792320
 
-## MLPF validation
+## MLPF outputs
 
-The PF and MLPF NANO from CMSSW can be found at
+The PF and MLPF NANOAOD from CMSSW can be found at
 ```
-gfal-ls root://xrootd.hep.kbfi.ee:1094//store/user/jpata/mlpf/results/CMSSW_15_0_5_mlpf_v2.5.0_p01_f8ae2f
+gfal-ls root://xrootd.hep.kbfi.ee:1094//store/user/jpata/mlpf/results/CMSSW_15_0_5_mlpf_v2.6.0pre1_puppi_2372e2/cuda_False
 ```
+
+The raw model outputs for debugging can be found at
+```
+gfal-ls root://xrootd.hep.kbfi.ee:1094//store/user/jpata/mlpf/models/pyg-cms_20250722_101813_274478/preds_checkpoint-10-3.812332
+```
+
+The model itself can be found in the same directory, or also at [huggingface.co/jpata/particleflow/tree/main/cms/v2.6.0pre1/pyg-cms_20250722_101813_274478](https://huggingface.co/jpata/particleflow/tree/main/cms/v2.6.0pre1/pyg-cms_20250722_101813_274478).
 
 ## Code setup in CMSSW
 
-The following should work on lxplus:
+The following should work in lxplus:
 ```
 #ensure proxy is set
 voms-proxy-init -voms cms -valid 192:00
@@ -56,6 +63,7 @@ TTbar_noPU: /RelValTTbar_14TeV/CMSSW_14_1_0-140X_mcRun3_2024_realistic_v21_STD_R
 JetMET0: /JetMET0/Run2024B-v1/RAW, /JetMET0/Run2024C-v1/RAW
 ```
 Since we need to rerun reconstruction, the datasets need to be in the GEN-SIM-DIGI-RAW (or RAW for data) tier.
+
 Currently, only RelVal datasets are available at this tier.
 These datasets have been copied to disk at T2_EE_Estonia to ensure access.
 
