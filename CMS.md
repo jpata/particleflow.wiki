@@ -34,22 +34,9 @@ git cms-init
 cd src
 git checkout CMSSW_15_0_5
 git checkout -b my_dev_branch
-git cms-merge-topic jpata:#ensure proxy is set
+git cms-merge-topic jpata:2372e2eca3fea355e15a9ff6b79f9f3111a90b21
 voms-proxy-init -voms cms -valid 192:00
 voms-proxy-info
-
-#Initialize EL8
-cmssw-el8
-
-export SCRAM_ARCH=el8_amd64_gcc12
-cmsrel CMSSW_15_0_5
-cd CMSSW_15_0_5/src
-cmsenv
-git cms-init
-cd src
-git checkout CMSSW_15_0_5
-git checkout -b my_dev_branch
-git cms-merge-topic jpata:2372e2eca3fea355e15a9ff6b79f9f3111a90b21
 
 #compile
 scram b -j4
