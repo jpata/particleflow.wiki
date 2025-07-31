@@ -80,8 +80,8 @@ The PF validation workflows can be run using the scripts in
 cd particleflow
 
 #the number 1 signifies the row index (filename) in the input file to process
-#mlpfpu corresponds to MLPF with built-in PU subtraction, pf corresponds to standard PF
-./scripts/cmssw/validation_job.sh False mlpfpu scripts/cmssw/qcd_pu.txt QCD_PU 1
+#mlpf corresponds to MLPF with PUPPI, pf corresponds to standard PF
+./scripts/cmssw/validation_job.sh False mlpf scripts/cmssw/qcd_pu.txt QCD_PU 1
 ./scripts/cmssw/validation_job.sh False pf scripts/cmssw/qcd_pu.txt QCD_PU 1
 ```
 
