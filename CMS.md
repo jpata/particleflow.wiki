@@ -43,7 +43,7 @@ git checkout CMSSW_15_0_5
 git checkout -b my_dev_branch
 git cms-merge-topic jpata:2372e2eca3fea355e15a9ff6b79f9f3111a90b21
 
-#use the following if you plan to commit changes to the dev branch: https://github.com/jpata/cmssw/pull/73
+#use the following instead of cms-merge-topic if you plan to commit changes to the dev branch: https://github.com/jpata/cmssw/pull/73
 #git cms-checkout-topic jpata:pfanalysis_caloparticle_CMSSW_15_0_5_debug_withpu
 
 #compile
