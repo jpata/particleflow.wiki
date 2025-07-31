@@ -35,8 +35,6 @@ cd src
 git checkout CMSSW_15_0_5
 git checkout -b my_dev_branch
 git cms-merge-topic jpata:2372e2eca3fea355e15a9ff6b79f9f3111a90b21
-voms-proxy-init -voms cms -valid 192:00
-voms-proxy-info
 
 #compile
 scram b -j4
