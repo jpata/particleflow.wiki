@@ -249,7 +249,7 @@ mlpf/data_cms/genjob_pu55to75.sh
 
 ## pytorch training
 
-Copy the datasets from xrootd (about 1.1TB space required):
+Copy the datasets from xrootd (about 1.8TB of disk space required):
 ```
 gfal-copy -r root://xrootd.hep.kbfi.ee:1094//store/user/jpata/mlpf/tensorflow_datasets ./
 ```
