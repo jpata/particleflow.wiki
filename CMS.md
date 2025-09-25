@@ -91,7 +91,7 @@ There are three stages of datasets:
 - Raw CMSSW dump as a flat ROOT TTree `pftree`, generated using `CMSSW_15_0_5` and `PFAnalysisNtuplizer.cc`
 - Postprocessed events as a `pkl.bz2` file, containing the inputs and target particles after the physics-based target definition
 - efficient ML training dataset in the `.array-record` format suitable for high-performance IO
-  - `gfal-ls root://xrootd.hep.kbfi.ee:1094//store/user/jpata/mlpf/tensorflow_datasets`
+  - `gfal-ls root://xrootd.hep.kbfi.ee:1094//store/user/jpata/mlpf/tensorflow_datasets/2.8.0`
 
 #### Raw CMSSW dump in `pftree`
 
@@ -254,7 +254,7 @@ mlpf/data_cms/genjob_pu55to75.sh
 
 Copy the datasets from xrootd (about 1.8TB of disk space required):
 ```
-gfal-copy -r root://xrootd.hep.kbfi.ee:1094//store/user/jpata/mlpf/tensorflow_datasets ./
+gfal-copy -r root://xrootd.hep.kbfi.ee:1094//store/user/jpata/mlpf/tensorflow_datasets/2.8.0 ./
 ```
 
 Download the pytorch distribution:
